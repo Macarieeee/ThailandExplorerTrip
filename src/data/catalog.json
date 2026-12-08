@@ -1,0 +1,950 @@
+{
+  "gear": [
+    {
+      "title": "UGREEN Nexode 20.000 mAh 130W",
+      "estimated": 325.0,
+      "category": "Electricitate și autonomie",
+      "selected": true
+    },
+    {
+      "title": "Anker GaN 100W",
+      "estimated": 275.0,
+      "category": "Electricitate și autonomie",
+      "selected": false
+    },
+    {
+      "title": "Adaptor universal",
+      "estimated": 130.0,
+      "category": "Electricitate și autonomie",
+      "selected": true
+    },
+    {
+      "title": "Anker MagGo 10.000 mAh",
+      "estimated": 265.0,
+      "category": "Electricitate și autonomie",
+      "selected": false
+    },
+    {
+      "title": "Cablu USB-C 100W, 2 metri",
+      "estimated": 55.0,
+      "category": "Electricitate și autonomie",
+      "selected": false
+    },
+    {
+      "title": "Cablu Lightning",
+      "estimated": 60.0,
+      "category": "Electricitate și autonomie",
+      "selected": false
+    },
+    {
+      "title": "Prelungitor compact",
+      "estimated": 75.0,
+      "category": "Electricitate și autonomie",
+      "selected": false
+    },
+    {
+      "title": "Organizator cabluri",
+      "estimated": 50.0,
+      "category": "Electricitate și autonomie",
+      "selected": false
+    },
+    {
+      "title": "Tester USB-C",
+      "estimated": 75.0,
+      "category": "Electricitate și autonomie",
+      "selected": false
+    },
+    {
+      "title": "Monitor ASUS ZenScreen",
+      "estimated": 825.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "Suport laptop",
+      "estimated": 85.0,
+      "category": "Muncă remote",
+      "selected": true
+    },
+    {
+      "title": "Logitech MX Keys Mini",
+      "estimated": 425.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "GL.iNet Beryl AX",
+      "estimated": 425.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "Samsung T7 Shield 1TB",
+      "estimated": 475.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "Laptop personal",
+      "estimated": 0.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "iPad Air M1",
+      "estimated": 0.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "Logitech G502 X",
+      "estimated": 0.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "SteelSeries Arctis Nova 3P Wireless",
+      "estimated": 0.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "iPhone",
+      "estimated": 0.0,
+      "category": "Muncă remote",
+      "selected": false
+    },
+    {
+      "title": "DJI Osmo Action 5 Pro",
+      "estimated": 1950.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Insta360 X5",
+      "estimated": 2850.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "DJI Mini 4 Pro",
+      "estimated": 4250.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "DJI Osmo Mobile 7P",
+      "estimated": 650.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Mini-trepied telefon",
+      "estimated": 85.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Telecomandă Bluetooth",
+      "estimated": 30.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Selfie stick",
+      "estimated": 100.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Card microSD 256GB",
+      "estimated": 140.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Mâner plutitor",
+      "estimated": 60.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Carcasă subacvatică",
+      "estimated": 175.0,
+      "category": "Foto-video",
+      "selected": true
+    },
+    {
+      "title": "Suport de piept",
+      "estimated": 75.0,
+      "category": "Foto-video",
+      "selected": true
+    },
+    {
+      "title": "Kit curățare lentile",
+      "estimated": 45.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Microfon wireless",
+      "estimated": 500.0,
+      "category": "Foto-video",
+      "selected": false
+    },
+    {
+      "title": "Dry Bag 10–20L",
+      "estimated": 75.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Husă impermeabilă telefon",
+      "estimated": 55.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Lanternă frontală",
+      "estimated": 105.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Rucsac explorare 20L",
+      "estimated": 175.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Încălțăminte apă",
+      "estimated": 85.0,
+      "category": "Explorare și junglă",
+      "selected": true
+    },
+    {
+      "title": "Prosop microfibră",
+      "estimated": 60.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Pelerină ploaie",
+      "estimated": 70.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Sticlă termoizolantă 1L",
+      "estimated": 110.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Sandale trekking",
+      "estimated": 225.0,
+      "category": "Explorare și junglă",
+      "selected": true
+    },
+    {
+      "title": "Pantofi trail",
+      "estimated": 375.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Ochelari polarizați",
+      "estimated": 165.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Pălărie UV",
+      "estimated": 75.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Tricou UPF 50+",
+      "estimated": 110.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Husă ploaie rucsac",
+      "estimated": 45.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Binoclu compact",
+      "estimated": 175.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Fluier urgență",
+      "estimated": 15.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Busolă",
+      "estimated": 35.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Bețe trekking",
+      "estimated": 150.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Sac haine ude",
+      "estimated": 45.0,
+      "category": "Explorare și junglă",
+      "selected": false
+    },
+    {
+      "title": "Hamac portabil",
+      "estimated": 130.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Ventilator Jisulife",
+      "estimated": 140.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "JBL Clip 5",
+      "estimated": 275.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Kindle Paperwhite",
+      "estimated": 800.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Lampă ambientală",
+      "estimated": 85.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": true
+    },
+    {
+      "title": "AeroPress Go",
+      "estimated": 215.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Plasă țânțari",
+      "estimated": 90.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Aparat electric antițânțari",
+      "estimated": 45.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Dopuri urechi",
+      "estimated": 70.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Mască dormit 3D",
+      "estimated": 55.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": true
+    },
+    {
+      "title": "Termometru și higrometru",
+      "estimated": 45.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Silica gel",
+      "estimated": 25.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Sfoară uscat haine",
+      "estimated": 35.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": true
+    },
+    {
+      "title": "Sac spălat haine",
+      "estimated": 125.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": true
+    },
+    {
+      "title": "Cană termoizolantă",
+      "estimated": 85.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Benzi fitness",
+      "estimated": 70.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Minge masaj",
+      "estimated": 35.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": false
+    },
+    {
+      "title": "Tacâmuri reutilizabile",
+      "estimated": 35.0,
+      "category": "Viața în căsuța tropicală",
+      "selected": true
+    },
+    {
+      "title": "AirTag bagaj",
+      "estimated": 155.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "AirTag rucsac",
+      "estimated": 155.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "Pacsafe Travelsafe",
+      "estimated": 400.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "YubiKey 5 NFC",
+      "estimated": 300.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "Lacăt TSA",
+      "estimated": 45.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "Portofel subțire",
+      "estimated": 70.0,
+      "category": "Securitate",
+      "selected": true
+    },
+    {
+      "title": "Borsetă ascunsă",
+      "estimated": 45.0,
+      "category": "Securitate",
+      "selected": true
+    },
+    {
+      "title": "Husă pașaport",
+      "estimated": 30.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "Alarmă portabilă ușă",
+      "estimated": 60.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "Husă rigidă electronice",
+      "estimated": 105.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "Telefon rezervă",
+      "estimated": 0.0,
+      "category": "Securitate",
+      "selected": false
+    },
+    {
+      "title": "Quad Lock cu amortizor vibrații",
+      "estimated": 350.0,
+      "category": "Scuter",
+      "selected": false
+    },
+    {
+      "title": "Cască moto omologată",
+      "estimated": 425.0,
+      "category": "Scuter",
+      "selected": false
+    },
+    {
+      "title": "Mănuși moto",
+      "estimated": 130.0,
+      "category": "Scuter",
+      "selected": false
+    },
+    {
+      "title": "Husă impermeabilă șa",
+      "estimated": 35.0,
+      "category": "Scuter",
+      "selected": false
+    },
+    {
+      "title": "Pernă cervicală",
+      "estimated": 140.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Căști noise cancelling",
+      "estimated": 900.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Suport telefon avion",
+      "estimated": 45.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Adaptor Bluetooth avion",
+      "estimated": 175.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Cântar bagaje",
+      "estimated": 45.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Packing cubes",
+      "estimated": 115.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Suport lombar gonflabil",
+      "estimated": 50.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Husă încălțăminte",
+      "estimated": 30.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Borsetă documente",
+      "estimated": 70.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Rucsac principal 40–45L",
+      "estimated": 500.0,
+      "category": "Avion și bagaje",
+      "selected": false
+    },
+    {
+      "title": "Repelent DEET/icaridină",
+      "estimated": 50.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "SPF 50+",
+      "estimated": 65.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Gel dezinfectant",
+      "estimated": 15.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Trusă prim ajutor",
+      "estimated": 90.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Plasturi bășici",
+      "estimated": 30.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Săruri rehidratare",
+      "estimated": 25.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Termometru digital",
+      "estimated": 30.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Pensetă",
+      "estimated": 15.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Gel după înțepături",
+      "estimated": 30.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Kit igienă dentară",
+      "estimated": 45.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Șervețele umede",
+      "estimated": 15.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Recipiente cosmetice",
+      "estimated": 30.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Săpun călătorie",
+      "estimated": 25.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "Balsam buze SPF",
+      "estimated": 25.0,
+      "category": "Sănătate și igienă",
+      "selected": false
+    },
+    {
+      "title": "6 tricouri respirabile",
+      "estimated": 300.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "2 maiouri",
+      "estimated": 80.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "3 pantaloni scurți",
+      "estimated": 240.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "2 pantaloni lungi subțiri",
+      "estimated": 240.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "2 cămăși de in",
+      "estimated": 260.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "2 costume de baie",
+      "estimated": 140.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "7 perechi lenjerie",
+      "estimated": 175.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "5 perechi șosete",
+      "estimated": 75.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "Hanorac subțire",
+      "estimated": 120.0,
+      "category": "Îmbrăcăminte",
+      "selected": false
+    },
+    {
+      "title": "Google Maps",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Organic Maps",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "AllTrails",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Windy",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Grab",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "12Go",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Google Translate",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Revolut",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Wise",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Airalo",
+      "estimated": 100.0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Splitwise",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "TravelSpend",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Polarsteps",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Bitwarden",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Tailscale",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Chrome Remote Desktop",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "GitHub Mobile",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Lightroom Mobile",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "CapCut",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Merlin Bird ID",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "iNaturalist",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    },
+    {
+      "title": "Sky Guide",
+      "estimated": 0,
+      "category": "Aplicații și servicii digitale",
+      "selected": false
+    }
+  ],
+  "days": [
+    "Sosire, check-in, Lamai Beach, cumpărături.",
+    "Silver Beach, Hin Ta și Hin Yai, muncă remote.",
+    "Big Buddha, Wat Plai Laem, muncă remote.",
+    "Na Muang Waterfalls, muncă remote.",
+    "Ang Thong Marine National Park, caiac, lagune, viewpoint.",
+    "Secret Buddha Garden, explorarea zonei montane, Nathon.",
+    "Fisherman's Village, Bophut Beach, muncă remote.",
+    "Feribot, check-in, Thong Sala Night Market.",
+    "Srithanu, Zen Beach, muncă remote.",
+    "Secret Beach, Haad Yao, muncă remote.",
+    "Phaeng Waterfall, Dom Sila Viewpoint, muncă remote.",
+    "Bottle Beach și Bottle Beach Viewpoint.",
+    "Chaloklum, Malibu Beach, caiac.",
+    "Coworking, plajă, muncă remote.",
+    "Mae Haad, Koh Ma, muncă remote.",
+    "Wat Khao Tham, Baan Tai, muncă remote.",
+    "Than Sadet Waterfall, muncă remote.",
+    "Haad Rin Beach, muncă remote.",
+    "Khao Ra Trekking.",
+    "Thong Nai Pan Noi și Yai.",
+    "Masaj thailandez, muncă remote.",
+    "Muay Thai, muncă remote.",
+    "Curs de gătit thailandez, muncă remote.",
+    "Feribot, check-in, Sairee Beach.",
+    "John-Suwan Viewpoint, Freedom Beach, muncă remote.",
+    "Excursie Koh Nang Yuan.",
+    "Drumeție către Laem Thian.",
+    "Tanote Bay, Aow Leuk, muncă remote.",
+    "Fraggle Rock, muncă remote.",
+    "Caiac, Shark Bay, muncă remote, ultima seară.",
+    "Feribot și transport către Bangkok.",
+    "Zbor de întoarcere."
+  ],
+  "places": {
+    "Koh Samui": [
+      "Lamai",
+      "Chaweng",
+      "Maenam",
+      "Bophut",
+      "Fisherman's Village",
+      "Silver Beach",
+      "Big Buddha",
+      "Wat Plai Laem",
+      "Na Muang Waterfalls",
+      "Secret Buddha Garden",
+      "Hin Ta și Hin Yai",
+      "Nathon",
+      "Ang Thong Marine National Park"
+    ],
+    "Koh Phangan": [
+      "Thong Sala",
+      "Srithanu",
+      "Zen Beach",
+      "Haad Yao",
+      "Secret Beach",
+      "Bottle Beach",
+      "Bottle Beach Viewpoint",
+      "Chaloklum",
+      "Malibu Beach",
+      "Mae Haad",
+      "Koh Ma",
+      "Phaeng Waterfall",
+      "Dom Sila Viewpoint",
+      "Khao Ra",
+      "Than Sadet Waterfall",
+      "Thong Nai Pan Noi",
+      "Thong Nai Pan Yai",
+      "Haad Rin",
+      "Baan Tai",
+      "Wat Khao Tham"
+    ],
+    "Koh Tao": [
+      "Sairee Beach",
+      "Mae Haad",
+      "Chalok Baan Kao",
+      "John-Suwan Viewpoint",
+      "Freedom Beach",
+      "Shark Bay",
+      "Tanote Bay",
+      "Aow Leuk",
+      "Hin Wong Bay",
+      "Sai Nuan Beach",
+      "Mango Bay",
+      "Fraggle Rock",
+      "Lighthouse Bay",
+      "Laem Thian",
+      "Koh Nang Yuan"
+    ]
+  },
+  "bucket": [
+    "Să locuiesc într-o căsuță în junglă",
+    "Să obțin certificarea Open Water",
+    "Să fac scuba diving la Chumphon Pinnacle, dacă nivelul permite",
+    "Să explorez Koh Nang Yuan",
+    "Să văd țestoase marine",
+    "Să explorez Ang Thong Marine Park",
+    "Să urc pe Khao Ra",
+    "Să ajung la Bottle Beach Viewpoint",
+    "Să explorez Laem Thian",
+    "Să văd apusul de la Zen Beach",
+    "Să fac un curs de gătit thailandez",
+    "Să particip la un antrenament Muay Thai",
+    "Să explorez o insulă cu caiacul",
+    "Să lucrez de pe terasa unei căsuțe tropicale",
+    "Să descopăr o plajă izolată",
+    "Să fotografiez răsăritul",
+    "Să văd un spectacol cu foc",
+    "Să petrec o zi fără telefon",
+    "Să încerc minimum 15 preparate thailandeze",
+    "Să creez un video cu întreaga aventură"
+  ]
+}
