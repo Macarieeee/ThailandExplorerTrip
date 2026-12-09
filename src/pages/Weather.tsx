@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CloudSun, RefreshCw, Droplets, Wind } from "lucide-react";
 import { PageHead, Button, Stat } from "../components/ui";
+import { useWeatherObservation } from "../health/weather";
 type WeatherData = {
   current: {
     temperature_2m: number;
@@ -42,7 +43,9 @@ export default function Weather() {
         `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&daily=temperature_2m_max,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=Asia%2FBangkok&forecast_days=7`,
       );
       if (!res.ok) throw Error();
-      setWeather(await res.json());
+      const forecast: WeatherData = await res.json();
+      setWeather(forecast);
+      useWeatherObservation.getState().setObservation({ place, time: forecast.current.time, temperature: forecast.current.temperature_2m, humidity: forecast.current.relative_humidity_2m, uv: forecast.daily.uv_index_max[0], sunrise: forecast.daily.sunrise[0], sunset: forecast.daily.sunset[0] });
     } catch (e) {
       setError(
         e instanceof Error && e.message

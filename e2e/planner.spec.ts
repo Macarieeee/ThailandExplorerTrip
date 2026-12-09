@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 test('complete backup can be restored after a new trip is created',async({page})=>{await page.goto('/settings');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'Backup complet',exact:true}).click();const download=await downloadEvent;const path=await download.path();expect(path).toBeTruthy();await page.goto('/planner');await page.getByRole('button',{name:'Călătorie nouă',exact:true}).click();await page.getByLabel('Numele călătoriei').fill('Temporary trip');await page.getByRole('button',{name:'Creează călătoria'}).click();await expect(page.locator('.planner-stop')).toHaveCount(0);await page.goto('/settings');await page.locator('input[type=file]').setInputFiles(path!);await page.getByRole('button',{name:'Restaurează acum'}).click();await page.goto('/planner');await expect(page.locator('.planner-stop')).toHaveCount(4);});
 test("all 22 pages render without runtime errors", async ({ page }) => {
+  test.setTimeout(90000); // This smoke test performs 22 complete navigations.
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   for (const route of [

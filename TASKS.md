@@ -1,8 +1,19 @@
 # Thailand Adventure Planner — status implementare
 
+## Health & Safety Center — implementare 9 decembrie 2026
+
+- [x] Modele Zod, repository separat versionat, jurnal privat în memorie și seif criptat opțional.
+- [x] Dashboard, ghiduri cu surse, hidratare, calculator apă, trusă, checklist-uri zilnice și de activitate, editabile și persistente.
+- [x] CRUD pentru mese, simptome, vaccinuri, consultații, polițe, facilități și contacte; calendare, statistici descriptive și galerie prin URL.
+- [x] Integrare explicită cu gear/packing/budget, cazare, itinerariu, hartă și căutare; ID-urile călătoriei inițiale sunt stabile după reload.
+- [x] Urgențe offline, export/import validat, setări, remindere în aplicație și reguli locale; test PWA de producție cu rețea dezactivată.
+- [x] TypeScript, lint și build trec; 40 teste unitare, 15 teste browser și un test PWA offline trec. Verificate seiful, CRUD, import/export, dark/light, mobil, bugetul și paginile existente. Limitele sunt documentate în README.
+
+Limite documentate în README: traduceri thailandeze încă neverificate; facilități introduse manual; notificări numai cu aplicația deschisă; fotografii private prin URL, fără upload de fișiere în seif; comparator comercial și costuri de consumabile incomplete; fraze mari în dialog, fără fullscreen nativ; fără atașamente PDF medicale sau clonare automată a datelor Health. Specificația extinsă nu este declarată integral finalizată.
+
 Actualizat: 8 decembrie 2026. Repository inițial gol; implementare locală, fără publicare și fără backend.
 
-**Livrat:** o versiune local-first utilizabilă, cu toate cele 22 de pagini și fluxuri CRUD. **Nu este finalizată întreaga specificație de produs.** Elementele avansate rămase sunt enumerate mai jos; nu sunt mascate prin butoane decorative sau date inventate.
+**Livrat:** o versiune local-first utilizabilă, cu 23 de pagini și fluxuri CRUD, inclusiv Health & Safety Center. **Nu este finalizată întreaga specificație de produs.** Elementele avansate rămase sunt enumerate mai jos; nu sunt mascate prin butoane decorative sau date inventate.
 
 ## Phase 1 — Setup, design system, navigation, persistence
 

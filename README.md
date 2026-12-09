@@ -1,6 +1,48 @@
 # Thailand Adventure Planner 2027
 
-Aplicație React local-first pentru călătoria din Thailanda. Include 22 de pagini, operațiuni CRUD, persistență, un plan inițial complet și interfață responsive. Aceasta este o versiune funcțională extinsă; nu toate funcționalitățile avansate din brief sunt implementate. Lista exactă este în [TASKS.md](TASKS.md).
+## Health & Safety Center
+
+Ruta `/health-safety` adaugă 14 secțiuni interactive: overview, apă, hidratare, siguranță alimentară, jurnal alimentar, trusă, vaccinuri/consultații, riscuri tropicale, simptome, activități, facilități, asigurări, urgențe și setări. Interfața reutilizează componentele Radix, designul light/dark, Zustand, Gear Manager, Packing List și registrul financiar existente. Sunt disponibile etichete RO/EN, fotografii locale, căutare, filtre, favorite, formulare validate, calendare, grafice descriptive și exporturi.
+
+### Persistență și confidențialitate
+
+- Datele nesensibile Health au repository separat, cheia `thailand-health-v2`, schemă Zod și migrare v1 → v2. UUID-urile călătoriei inițiale sunt persistate înainte de utilizare; reîncărcarea nu schimbă relațiile dintre module.
+- Mesele, simptomele, vaccinurile, consultațiile și polițele sunt **doar în memorie implicit**. Dispar la reîncărcare dacă seiful nu a fost activat. Nu sunt incluse în căutarea globală sau backup-ul public.
+- Seiful opțional folosește Web Crypto AES-GCM 256, IV aleator de 96 biți, salt aleator și PBKDF2-SHA-256 cu 600.000 de iterații. Parola de minimum 12 caractere rămâne exclusiv în memorie. Cheia `thailand-health-vault-v1` conține numai plicul criptat. Parola nu poate fi recuperată.
+- Blocarea elimină sesiunea privată din memorie; ștergerea confirmată elimină seiful și toate înregistrările private din toate călătoriile. Fișierele exportate și cheltuielile publicate explicit în buget nu sunt șterse automat. Retenția configurată se aplică la deblocare. Modificările concurente ale seifului din alt tab sunt detectate înainte de salvare.
+- Exportul CSV/JSON privat cere confirmare, deoarece produce un fișier lizibil. Exportul seifului păstrează criptarea. Backup-urile aplicației, Health public și seifului sunt separate; restaurează întâi aplicația pentru a păstra ID-urile călătoriilor.
+
+### Integrări și utilizare
+
+- Hidratarea pornește de la un obiectiv editabil de 2.500 ml. Zilele și orele jurnalelor folosesc fusul dispozitivului; itinerariul păstrează convenția existentă Asia/Bangkok. Nu se calculează un scor medical și nu se recomandă automat dozaje sau consum suplimentar.
+- Trusa referențiază produsele existente prin ID și aliasurile catalogului. Adăugarea în Gear nu selectează automat produsul. Selecția explicită îl include în bagaje și buget; cele două bugete inițiale rămân 13.000 și 1.550 RON.
+- Cheltuielile jurnalelor se publică explicit folosind „Adaugă / actualizează cheltuiala publică”. Aceeași sursă actualizează aceeași cheltuială. După schimbarea costului, repetă acțiunea. Datele medicale și titlul privat nu sunt copiate în buget. Ștergerea jurnalului nu șterge istoricul financiar.
+- Calculatorul de apă actualizează o singură estimare financiară. Fondurile generale existente pentru mâncare/apă trebuie ajustate manual pentru a evita suprapunerea alocărilor.
+- Checklist-urile activităților și cazărilor sunt legate prin ID și editabile. Bifările zilnice sunt separate pe dată; istoricul rămâne disponibil. Dashboard și Planner afișează pregătirea și reguli administrative locale.
+- Vremea afișată în Health este ultima observație încărcată explicit în Weather Center, cu data sursei. UV este maximul zilnic, nu o măsurătoare instantanee; nu se inventează prognoze pentru 2027.
+- Facilitățile sunt introduse manual din surse verificabile. „Adaugă pe hartă” copiază explicit contactul și coordonatele în harta existentă, fără duplicate. Repetă acțiunea după editarea facilității. Distanța din Emergency este în linie dreaptă, calculată numai între punctele salvate.
+- După prima încărcare online și instalarea service worker-ului din build-ul de producție, aplicația, fotografiile și contactele salvate funcționează offline. Hărțile externe, site-urile și încărcarea meteo necesită internet. Geolocația, copierea, distribuirea și apelarea se declanșează numai prin acțiunea utilizatorului.
+
+### Surse și limite explicite
+
+Sursele, datele consultării și datele publicării cunoscute sunt păstrate în `src/health/catalog.ts`. Informațiile sunt marcate pentru reverificare înainte de plecarea din 2027:
+
+- [CDC — Thailand](https://www.cdc.gov/yellow-book/hcp/asia/thailand.html), [Food and water precautions](https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html), [Travelers’ diarrhea](https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travelers-diarrhea.html).
+- [DAN — Flying after diving](https://world.dan.org/health-medicine/health-resources/diseases-conditions/flying-after-diving/).
+- [Guvernul Thailandei — numere de urgență](https://thailand.go.th/public/issue-focus-detail/003_003?hl=en).
+- [GRAYL — specificații GeoPress](https://grayl.com/pages/geopress-tech-specs) și [LifeStraw — filtrare versus purificare](https://help.lifestraw.com/en-US/water-filter-vs-water-purifier-%7C-do-i-need-to-use-purification-tablets-or-boil-water-with-your-products-4008358).
+
+Consultate la 9 decembrie 2026. Prețurile în RON provin din brief și sunt estimări, nu oferte comerciale verificate. Specificațiile necunoscute sunt marcate ca atare. Fotografiile de categorie nu reprezintă produsul sau unitatea medicală exactă.
+
+**Limite rămase față de specificația extinsă:** traducerile thailandeze nu sunt afișate până la verificare calificată; frazele engleze sunt afișate într-un dialog cu text mare, nu în fullscreen nativ. Facilitățile nu au un catalog precompletat neverificat. Reminderele funcționează cu aplicația deschisă, cu notificări browser opționale și fallback în aplicație; nu există livrare programată cu aplicația închisă. Fotografii de jurnal se adaugă prin URL, fără upload de fișiere în seif. Comparatorul echipamentelor are specificațiile confirmate disponibile, nu un catalog comercial complet cu consumabile și magazine locale. Nu există atașare de PDF-uri medicale, interpretare automată a polițelor sau diagnostic. Checklist-urile și datele Health nu sunt clonate automat odată cu o călătorie; backup-ul și ștergerea lor sunt separate.
+
+Fotografii noi locale: bungalow ilustrativ — [Bastianos Bangka, superior hillside](https://www.bastianos.com/bastianos-bangka/) (imagine de prezentare a proprietății, fără licență liberă presupusă); apă — [Unsplash](https://images.unsplash.com/photo-1602143407151-7111542de6e8); trusă — [Unsplash](https://images.unsplash.com/photo-1603398938378-e54eab446dde). Fișierele sunt convertite în WebP. Restul fotografiilor reutilizează catalogul și atribuirea existente.
+
+Teste Health: `src/health/health.test.ts`, `e2e/health.spec.ts`. Testul PWA offline se rulează după build: `npx playwright test --config playwright.health-offline.config.ts`. Pentru un browser local deja instalat, `PLAYWRIGHT_CHROMIUM_EXECUTABLE` poate indica executabilul Edge/Chromium.
+
+Verificare 9 decembrie 2026: TypeScript, ESLint și build PWA reușite; 40 teste unitare și 15 teste browser reușite, plus testul separat cu rețeaua dezactivată. Browser utilizat local: Microsoft Edge headless. Testul care navighează consecutiv prin cele 22 de pagini existente are un timeout de 90 secunde.
+
+Aplicație React local-first pentru călătoria din Thailanda. Include 23 de pagini, operațiuni CRUD, persistență, un plan inițial complet și interfață responsive. Aceasta este o versiune funcțională extinsă; nu toate funcționalitățile avansate din brief sunt implementate. Lista exactă este în [TASKS.md](TASKS.md).
 
 ## Rulare
 

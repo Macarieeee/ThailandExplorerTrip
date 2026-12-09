@@ -28,6 +28,7 @@ import {
 import { toast } from "sonner";
 import type { RecordItem, Trip } from "../types";
 import { useApp, useTrip } from "../stores/useApp";
+import { HealthPlannerNotices } from "../health/Integration";
 import { record } from "../data/seed";
 import { day, schedule, sum, ledger, conflicts } from "../lib/calculations";
 import { money } from "../lib/utils";
@@ -158,6 +159,7 @@ export default function Planner() {
           Optimize My Trip
         </Button>
       </PageHead>
+      <HealthPlannerNotices />
       <div className="panel trip-controls">
         <label>
           Călătoria activă

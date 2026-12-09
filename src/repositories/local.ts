@@ -164,12 +164,20 @@ export function validateDatabase(raw: unknown): Database {
     .map((r) => r.sourceId);
   if (new Set(sources).size !== sources.length)
     throw Error("O sursă are cheltuieli duplicate.");
+  const healthSources = value.records.filter(r => r.kind === "expense" && r.details.healthEntryId).map(r => r.details.healthEntryId);
+  if (new Set(healthSources).size !== healthSources.length)
+    throw Error("O înregistrare Health are cheltuieli duplicate.");
   return { ...value, records: value.records.map(enrichExperience) };
 }
 export const localRepository: Repository = {
   load() {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? validateDatabase(JSON.parse(raw)) : seed();
+    if (raw) return validateDatabase(JSON.parse(raw));
+    // Persist the initial trip IDs before other repositories reference them.
+    // Otherwise an untouched trip would receive new UUIDs after every reload.
+    const initial = seed();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+    return initial;
   },
   save(db) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(db));

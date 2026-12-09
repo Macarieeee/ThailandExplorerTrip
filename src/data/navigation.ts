@@ -21,6 +21,7 @@ import {
   Images,
   Heart,
   Settings,
+  ShieldPlus,
 } from "lucide-react";
 export const navigation = [
   {
@@ -98,6 +99,13 @@ export const navigation = [
     label: "Documente & siguranță",
     en: "Documents & safety",
     icon: ShieldCheck,
+    group: "PLANIFICĂ & PREGĂTEȘTE",
+  },
+  {
+    path: "/health-safety",
+    label: "Health & Safety",
+    en: "Health & Safety",
+    icon: ShieldPlus,
     group: "PLANIFICĂ & PREGĂTEȘTE",
   },
   {

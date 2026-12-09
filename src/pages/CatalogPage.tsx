@@ -8,6 +8,9 @@ import { record } from "../data/seed";
 import type { Kind, RecordItem } from "../types";
 import { money } from "../lib/utils";
 import { sum } from "../lib/calculations";
+import { Checklist } from "../health/Trackers";
+import { templates } from "../health/catalog";
+import "../health/health.css";
 const config: Record<
   string,
   {
@@ -117,6 +120,7 @@ export default function CatalogPage() {
   return (
     <>
       <PageHead title={cfg.title} description={cfg.description} />
+      {["/food","/accommodation","/diving","/trekking","/documents","/journal"].includes(pathname) && <details className="panel"><summary>Health & Safety</summary><Link className="btn secondary" to={`/health-safety?section=${pathname==='/food'?'meal':pathname==='/accommodation'?'risks':pathname==='/documents'?'insurance':pathname==='/journal'?'overview':'adventure'}`}>Deschide centrul de sănătate →</Link>{pathname==='/accommodation'&&records.filter(r=>r.kind==='accommodation').map(r=><Checklist key={r.id} scope={`accommodation:${r.id}`} items={templates.accommodation} title={r.title}/>)}</details>}
       {pathname === "/destinations" && (
         <>
           <div className="island-tabs tabs">

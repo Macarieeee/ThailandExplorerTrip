@@ -15,6 +15,7 @@ const Work = lazy(() => import("./pages/Work"));
 const Weather = lazy(() => import("./pages/Weather"));
 const Gallery = lazy(() => import("./pages/Gallery"));
 const Settings = lazy(() => import("./pages/Settings"));
+const HealthSafety = lazy(() => import("./pages/HealthSafety"));
 const Router = import.meta.env.BASE_URL === "/" ? BrowserRouter : HashRouter;
 export default function App() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
                 <Route path="weather" element={<Weather />} />
                 <Route path="gallery" element={<Gallery />} />
                 <Route path="settings" element={<Settings />} />
+                <Route path="health-safety" element={<HealthSafety />} />
                 {[
                   "destinations",
                   "accommodation",

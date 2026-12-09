@@ -31,6 +31,7 @@ import { Button, Photo, Progress, Stat, Badge } from "../components/ui";
 import RecordEditor from "../components/RecordEditor";
 import { record } from "../data/seed";
 import type { RecordItem } from "../types";
+import { HealthPreparation } from "../health/Integration";
 export default function Dashboard() {
   const { trip, records, destinations, settings } = useTrip();
   const [editing, setEditing] = useState<RecordItem | null>(null);
@@ -69,6 +70,7 @@ export default function Dashboard() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
+      <HealthPreparation />
       <div className="dashboard-heading">
         <div>
           <span className="eyebrow">A LITTLE CLOSER TO PARADISE</span>

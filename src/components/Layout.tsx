@@ -18,12 +18,17 @@ import {
   CloudOff,
   Command,
   X,
+  Phone,
 } from "lucide-react";
 import { navigation } from "../data/navigation";
 import { useApp, useTrip } from "../stores/useApp";
 import { Button, Modal, Progress } from "./ui";
 import { preparation } from "../lib/calculations";
+import HealthReminders from "../health/Reminders";
+import { useHealth } from "../health/store";
+import "../health/health.css";
 export default function Layout() {
+  const healthEntries = useHealth((s) => s.db.entries);
   const { db, trip, records, settings } = useTrip();
   const setSettings = useApp((s) => s.setSettings),
     error = useApp((s) => s.error);
@@ -76,6 +81,7 @@ export default function Layout() {
   };
   return (
     <div className={`app-shell ${settings.collapsed ? "collapsed" : ""}`}>
+      <HealthReminders />
       <a href="#main" className="skip-link">
         Sari la conținut
       </a>
@@ -187,6 +193,7 @@ export default function Layout() {
             <b>{en ? current?.en : current?.label}</b>
           </div>
           <div className="top-actions">
+            <Link className="health-header-emergency" to="/health-safety?section=emergency"><Phone size={16}/><span>Emergency</span></Link>
             <button
               className="global-search"
               onClick={() => setSearchOpen(true)}
@@ -227,6 +234,7 @@ export default function Layout() {
         </footer>
       </div>
       <nav className="bottom-nav" aria-label="Navigare mobilă">
+        <Link to="/health-safety?section=emergency"><Phone size={21}/><span>Emergency</span></Link>
         {navigation
           .filter((n) =>
             ["/", "/planner", "/itinerary", "/budget"].includes(n.path),
@@ -265,6 +273,7 @@ export default function Layout() {
           />
         </div>
         <div className="command-results">
+          {healthEntries.filter(e=>e.tripId===trip.id&&(e.title+' '+e.destination).toLowerCase().includes(query.toLowerCase())).slice(0,8).map(e=><button key={e.id} onClick={()=>closeNavigate(`/health-safety?section=${e.kind==='contact'?'emergency':e.kind==='assessment'?'water':e.kind==='restaurant'?'food':e.kind==='reminder'?'settings':e.kind}`)}><span>{e.title}</span><small>Health · {e.kind}</small></button>)}
           {navigation
             .filter((n) =>
               (n.label + n.en).toLowerCase().includes(query.toLowerCase()),

@@ -18,6 +18,7 @@ import { toICS } from "../lib/exports";
 import type { RecordItem } from "../types";
 import { Button, PageHead, Badge, Modal } from "../components/ui";
 import RecordEditor from "../components/RecordEditor";
+import { HealthPlannerNotices } from "../health/Integration";
 export default function Itinerary() {
   const { trip, records } = useTrip();
   const upsert = useApp((s) => s.upsert);
@@ -70,6 +71,7 @@ export default function Itinerary() {
           Activitate
         </Button>
       </PageHead>
+      <HealthPlannerNotices />
       <div className="panel">
         <div className="calendar-toolbar">
           <div className="actions">
