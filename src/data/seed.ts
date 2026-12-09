@@ -1,3 +1,4 @@
+import { enrichExperience } from "./experienceGuides";
 import catalog from "./catalog.json";
 import type { Database, Kind, RecordItem, Trip } from "../types";
 import { day } from "../lib/calculations";
@@ -361,7 +362,7 @@ export function seed(): Database {
     version: 1,
     trips: [trip],
     activeTripId: id,
-    records,
+    records: records.map(enrichExperience),
     settings: {
       theme: "light",
       accent: "#059669",

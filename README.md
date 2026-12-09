@@ -123,8 +123,18 @@ Brief-ul furnizat este sursa itinerariului, a produselor, a sumelor și a listel
 
 ## Verificări
 
+Publicarea pe GitHub Pages se face prin `.github/workflows/pages.yml`, care compilează aplicația și publică directorul `dist`. În Settings → Pages, sursa este GitHub Actions. Build-ul Actions folosește baza `/ThailandExplorerTrip/`, iar navigarea publicată folosește hash-uri pentru ca reîncărcarea subpaginilor să funcționeze fără reguli de rescriere pe server.
+
 Verificările executate și restanțele detaliate sunt documentate în `TASKS.md`. Nu este revendicată o certificare WCAG sau compatibilitate testată cu toate versiunile Safari/Firefox. Node 22.12 poate afișa un avertisment de engine pentru dependența de lint; folosește versiunea recomandată mai sus.
 
 `glob` are override la o versiune remediată pentru dependențele Workbox; lockfile-ul este inclus. Nu elimina override-ul fără o nouă verificare a build-ului PWA și a auditului.
 
 Dacă, după actualizarea pachetelor pe Windows, Vite raportează `504 Outdated Optimize Dep`, oprește serverul și pornește `node node_modules/vite/bin/vite.js --host 127.0.0.1 --force`. Testele finale au trecut după reinițializarea cache-ului de dezvoltare.
+
+### Fotografii pentru experiențe
+
+Fișele celor 130 de experiențe includ un rezumat, explicații despre vizită, acces, durată orientativă și sugestii practice. Ghidurile din `src/data/guides*.ts` includ sursele consultate; nu reprezintă confirmări în timp real ale accesului sau tarifelor. Descrierile standard vechi sunt actualizate la încărcare/import, iar textele personale sunt păstrate. Galeria din fișa experienței permite navigarea prin miniaturi, butoane și săgețile tastaturii; fotografiile de context au explicații separate.
+
+Catalogul folosește fotografii locale optimizate WebP, selectate din Wikimedia Commons. `src/data/experiencePhotos.json` păstrează asocierea cu locul sau activitatea, autorul, pagina sursă, licența și adresa imaginii originale descărcate. Fotografiile ilustrative sunt etichetate; nu reprezintă un operator confirmat sau neapărat locul exact. Imaginile au fost redimensionate și convertite în WebP; cardurile le pot decupa pentru afișare.
+
+Asocierile se aplică și înregistrărilor deja salvate, fără resetarea bazei locale. Fotografiile personalizate au prioritate. Pentru restaurarea fișierelor lipsă: `python scripts/download-experience-photos.py` (Python, Pillow și curl). Nu este necesară descărcarea la pornirea aplicației.

@@ -1,4 +1,6 @@
 import type { RecordItem } from "../types";
+import experiencePhotos from "./experiencePhotos.json";
+import { diveSites, islands as destinations } from "./seed";
 export interface CatalogPhoto {
   src: string;
   alt: string;
@@ -17,16 +19,6 @@ const nature: CatalogPhoto = {
   license: "CC BY-SA 4.0",
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
 };
-const diving: CatalogPhoto = {
-  src: "/images/diving-tao.webp",
-  alt: "Barcă de scufundări la Koh Tao",
-  caption: "Diving în Koh Tao · imagine de categorie",
-  source:
-    "https://commons.wikimedia.org/wiki/File:Diving_boat_at_Koh_Tao,_Thailand_1075.jpg",
-  author: "Amada44",
-  license: "CC BY-SA 4.0",
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-};
 const food: CatalogPhoto = {
   src: "/images/pad-thai.webp",
   alt: "O porție de Pad Thai servită în Thailanda",
@@ -36,23 +28,34 @@ const food: CatalogPhoto = {
   license: "CC0",
   licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
 };
-const islands: Record<string, CatalogPhoto> = {
-  "Koh Samui": {
-    src: "/images/samui.webp",
-    alt: "Coasta insulei Koh Samui",
-    caption: "Koh Samui · fotografie de destinație",
-  },
-  "Koh Phangan": {
-    src: "/images/phangan.webp",
-    alt: "Vedere de coastă din Koh Phangan",
-    caption: "Koh Phangan · fotografie de destinație",
-  },
-  "Koh Tao": {
-    src: "/images/panorama.webp",
-    alt: "Koh Nang Yuan, lângă Koh Tao",
-    caption: "Koh Nang Yuan · zona Koh Tao",
-  },
-};
+const photos: Record<string, CatalogPhoto[]> = experiencePhotos;
+export function exploreGallery(item: RecordItem): CatalogPhoto[] {
+  const cover = explorePhoto(item);
+  if (item.kind !== "activity") return cover ? [cover] : [];
+  const category = /Freediving/i.test(item.title) ? "Freediving introduction" : item.category;
+  const place = item.category !== "Scuba diving" ? photos[`place:${item.destination}:${item.title}`] : undefined;
+  const pool = place ?? photos[`category:${category}`] ?? [];
+  const extra = category === "Scuba diving" ? [pool[0], pool[9], pool[10]] : pool;
+  return [cover, ...extra].filter((p): p is CatalogPhoto => !!p).filter((p, index, list) => list.findIndex((other) => other.src === p.src) === index).slice(0, 5);
+}
+const divingExperiences = [
+  ...diveSites,
+  "Discover Scuba Diving",
+  "Open Water Diver",
+  "Advanced Open Water",
+  "Fun Dives",
+  "Refresher Dive",
+  "Freediving certification",
+  "Night Diving",
+  "Underwater Photography",
+  "Marine Conservation Diving",
+];
+
+function stableIndex(value: string, length: number) {
+  let hash = 0;
+  for (const char of value) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return hash % length;
+}
 /** Resolve at render time so old saved records receive photos without a destructive seed reset. */
 export function explorePhoto(
   item: Pick<
@@ -71,26 +74,22 @@ export function explorePhoto(
           : "Bucătărie thailandeză · Pad Thai (imagine de categorie)",
     };
   if (item.kind !== "activity") return null;
+  // Resolve by destination as names such as Mae Haad exist on multiple islands.
+  const place = photos[`place:${item.destination}:${item.title}`];
+  if (place && item.category !== "Scuba diving") return place[0];
   if (item.title === "Phaeng Waterfall") return nature;
-  if (
-    item.category === "Scuba diving" ||
-    /Freediving|Snorkeling/.test(item.category)
-  )
-    return diving;
-  if (
-    item.destination === "Koh Phangan" &&
-    ["Trekking", "Waterfalls"].includes(item.category)
-  )
-    return {
-      ...nature,
-      caption:
-        "Phaeng Waterfall · natură în Koh Phangan (imagine de categorie)",
-    };
-  const image = islands[item.destination];
-  return (
-    image || {
-      ...islands["Koh Phangan"],
-      caption: "Koh Phangan · inspirație pentru explorare",
-    }
-  );
+  const category = /Freediving/i.test(item.title)
+    ? "Freediving introduction"
+    : item.category;
+  const pool = photos[`category:${category}`];
+  if (!pool?.length) return null;
+  const knownIndex =
+    category === "Scuba diving"
+      ? divingExperiences.indexOf(item.title)
+      : destinations.indexOf(item.destination);
+  const index =
+    knownIndex < 0
+      ? stableIndex(item.title + item.destination, pool.length)
+      : knownIndex % pool.length;
+  return pool[index];
 }

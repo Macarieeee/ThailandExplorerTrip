@@ -3694,3 +3694,22 @@ td small {
     height: 220px;
   }
 }
+.experience-gallery { margin-bottom: 24px; }
+.experience-gallery figure { margin: 0; overflow: hidden; border-radius: 12px; background: var(--surface); }
+.experience-gallery figure > img { display: block; width: 100%; height: 360px; object-fit: contain; background: #102b30; }
+.experience-gallery figcaption { padding: 12px; font-size: 13px; }
+.experience-gallery figcaption small { display: block; margin-top: 5px; }
+.gallery-controls { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; }
+.gallery-thumbnails { display: flex; gap: 8px; overflow-x: auto; padding: 3px; }
+.gallery-thumbnails button { flex: 0 0 88px; padding: 3px; border: 2px solid transparent; border-radius: 9px; background: transparent; cursor: pointer; }
+.gallery-thumbnails button[aria-pressed="true"] { border-color: var(--accent, #18776b); }
+.gallery-thumbnails img { width: 100%; height: 60px; object-fit: cover; border-radius: 5px; }
+.experience-intro { font-size: 18px; line-height: 1.65; }
+.experience-detail section p { line-height: 1.8; }
+.experience-detail h3 { margin: 24px 0 8px; }
+.guide-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 18px; border: 1px solid var(--border); border-radius: 12px; }
+.guide-facts small, .guide-facts strong { display: block; }
+.guide-facts small { margin-bottom: 7px; }
+.guide-sources { margin: 24px 0; font-size: 13px; }
+.guide-sources summary { cursor: pointer; }
+@media (max-width: 600px) { .experience-gallery figure > img { height: 240px; } .guide-facts { grid-template-columns: 1fr; } }

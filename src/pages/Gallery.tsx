@@ -1,3 +1,4 @@
+import { assetUrl } from "../lib/assetUrl";
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import {
@@ -149,7 +150,7 @@ export default function Gallery() {
               <button onClick={() => setSelected(true)}>
                 <img
                   loading="lazy"
-                  src={urls[p.id] || "/images/fallback.svg"}
+                  src={assetUrl(urls[p.id] || "/images/fallback.svg")}
                   alt={p.title}
                 />
               </button>
@@ -199,7 +200,7 @@ export default function Gallery() {
           <div className="embla-container">
             {photos.map((p) => (
               <div className="embla-slide" key={p.id}>
-                <img src={urls[p.id] || "/images/fallback.svg"} alt={p.title} />
+                <img src={assetUrl(urls[p.id] || "/images/fallback.svg")} alt={p.title} />
                 <h3>{p.title}</h3>
                 <p>{p.notes}</p>
               </div>

@@ -1,3 +1,4 @@
+import { assetUrl } from "../lib/assetUrl";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tooltip from "@radix-ui/react-tooltip";
@@ -147,12 +148,12 @@ export function Photo({
   return (
     <img
       className={className}
-      src={src || "/images/fallback.svg"}
+      src={assetUrl(src || "/images/fallback.svg")}
       alt={alt}
       loading="lazy"
       onError={(e) => {
         e.currentTarget.onerror = null;
-        e.currentTarget.src = "/images/fallback.svg";
+        e.currentTarget.src = assetUrl("/images/fallback.svg");
       }}
     />
   );

@@ -25,6 +25,8 @@ import { estimate, ledger, sum } from "../lib/calculations";
 import RecordEditor from "./RecordEditor";
 import { Button, Modal, Badge, Empty } from "./ui";
 import RecordPhoto from "./RecordPhoto";
+import ExperienceDetail from "./ExperienceDetail";
+import { enrichExperience } from "../data/experienceGuides";
 export default function Collection({
   kind,
   filter,
@@ -53,7 +55,7 @@ export default function Collection({
     [detail, setDetail] = useState<RecordItem | null>(null),
     [compare, setCompare] = useState<string[]>([]),
     [comparing, setComparing] = useState(false);
-  const all = records.filter((r) => r.kind === kind && (!filter || filter(r)));
+  const all = records.filter((r) => r.kind === kind && (!filter || filter(r))).map(enrichExperience);
   const items = all
     .filter(
       (r) =>
@@ -306,6 +308,7 @@ export default function Collection({
                     r.destination ||
                     "Pregătește următoarea parte din aventură."}
                 </p>
+                {kind === "activity" && <Button variant="ghost" onClick={() => setDetail(r)}>Vezi ghidul și fotografiile →</Button>}
                 <div className="record-meta">
                   <span>{r.destination || r.date}</span>
                   <Badge tone="neutral">{r.status}</Badge>
@@ -439,16 +442,14 @@ export default function Collection({
       >
         {detail && (
           <>
-            <RecordPhoto item={detail} />
-            <Badge>{detail.category}</Badge>
-            <p>{detail.description}</p>
+            <>{detail.kind === "activity" ? <ExperienceDetail key={detail.id} item={detail} /> : <><RecordPhoto item={detail} /><Badge>{detail.category}</Badge><p>{detail.description}</p></>}</>
             <p className="preserve-text">{detail.notes}</p>
             <div className="details-grid">
               {Object.entries({
                 Destinație: detail.destination,
                 Status: detail.status,
                 Dată: detail.date,
-                "Cost estimat": money(estimate(detail), detail.currency),
+                "Cost estimat": detail.kind === "activity" && !estimate(detail) ? "Neadăugat în buget" : money(estimate(detail), detail.currency),
                 "Rating personal": detail.rating
                   ? `${detail.rating}/5`
                   : "Neevaluat",

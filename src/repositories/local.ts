@@ -1,3 +1,4 @@
+import { enrichExperience } from "../data/experienceGuides";
 import { z } from "zod";
 import { openDB } from "idb";
 import type { Database } from "../types";
@@ -163,7 +164,7 @@ export function validateDatabase(raw: unknown): Database {
     .map((r) => r.sourceId);
   if (new Set(sources).size !== sources.length)
     throw Error("O sursă are cheltuieli duplicate.");
-  return value;
+  return { ...value, records: value.records.map(enrichExperience) };
 }
 export const localRepository: Repository = {
   load() {

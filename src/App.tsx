@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, HashRouter, Routes, Route, Link } from "react-router-dom";
 import { Toaster } from "sonner";
 import { MotionConfig } from "framer-motion";
 import Layout from "./components/Layout";
@@ -15,11 +15,12 @@ const Work = lazy(() => import("./pages/Work"));
 const Weather = lazy(() => import("./pages/Weather"));
 const Gallery = lazy(() => import("./pages/Gallery"));
 const Settings = lazy(() => import("./pages/Settings"));
+const Router = import.meta.env.BASE_URL === "/" ? BrowserRouter : HashRouter;
 export default function App() {
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
-        <BrowserRouter>
+        <Router>
           <Suspense
             fallback={
               <div className="loading-screen">
@@ -69,7 +70,7 @@ export default function App() {
             </Routes>
           </Suspense>
           <Toaster richColors position="bottom-right" />
-        </BrowserRouter>
+        </Router>
       </MotionConfig>
     </ErrorBoundary>
   );

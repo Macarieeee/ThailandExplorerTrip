@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { fileURLToPath, URL } from "node:url";
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? "/ThailandExplorerTrip/" : "/",
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   build: {
     rollupOptions: {
@@ -40,10 +41,10 @@ export default defineConfig({
         background_color: "#f8faf9",
         display: "standalone",
         icons: [
-          { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+          { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "icon-512.png", sizes: "512x512", type: "image/png" },
           {
-            src: "/icon.svg",
+            src: "icon.svg",
             sizes: "any",
             type: "image/svg+xml",
             purpose: "any",
@@ -52,7 +53,7 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 4000000,
-        navigateFallback: "/index.html",
+        navigateFallback: "index.html",
         globPatterns: ["**/*.{js,css,html,svg,png,webp,woff2}"],
       },
     }),
